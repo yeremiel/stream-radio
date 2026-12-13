@@ -1,0 +1,61 @@
+# Build outputs and downloaded dependencies
+build/
+build_*/
+build-*/
+cmake-build-*/
+managed_components/
+/dependencies.lock
+sdkconfig
+sdkconfig.old
+sdkconfig.backup
+sdkconfig.local.defaults
+compile_commands.json
+CMakeFiles/
+CMakeCache.txt
+.ninja_*
+*.o
+*.obj
+*.elf
+*.map
+*.irisfw
+
+# Local runtimes and caches
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.codex-runs/
+*.log
+*.tmp
+
+# Local credentials (example configuration remains versioned)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Keep sdkconfig*.defaults, idf_component.yml and source assets versioned.
+
+# Personal stream server and the stream list (private or derived).
+components/app_stream/stream_config.local.h
+components/app_radio/stations.json
+components/app_radio/stations_generated.h
+components/app_radio/ui/main.json
+components/app_radio/tools/*.local.py
+
+# Broadcaster logos are embedded at build time but not committed.
+components/app_radio/ui/logos/
+components/app_radio/ui/fonts/NotoSansCJKjp-Bold.otf
