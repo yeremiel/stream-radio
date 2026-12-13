@@ -6,3 +6,7 @@
 #pragma once
 
 #define STREAM_BASE_URL "https://stream.example.invalid"
+
+// Optional: if your server requires a token, it is sent as "Authorization: Bearer <token>".
+// It is compiled into the firmware, so do not share build outputs. Never commit or log it.
+// #define STREAM_TOKEN "your-token"

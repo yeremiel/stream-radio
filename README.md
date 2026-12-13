@@ -29,6 +29,8 @@ The player issues `GET <base>/stream/<id>.aac` over HTTPS and expects:
 - On any other status the player shows an error and retries; a short plain-text body, if present, is
   logged to help debugging.
 - Optionally, a short burst of audio right after connecting makes playback start faster.
+- Optionally, token authentication: define `STREAM_TOKEN` in `stream_config.local.h` and each request
+  carries `Authorization: Bearer <token>`. The token is compiled into the firmware.
 
 The server can produce that stream from anything: a live source, or files transcoded to AAC and sent as one
 continuous stream. There is no seek, duration or playlist support: stopping drops the connection and

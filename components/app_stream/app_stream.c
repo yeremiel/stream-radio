@@ -36,6 +36,11 @@
 #error "Copy components/app_stream/stream_config.example.h to stream_config.local.h and set the stream server URL."
 #endif
 
+/* Optional. When set, requests carry "Authorization: Bearer <token>". Never log it. */
+#ifndef STREAM_TOKEN
+#define STREAM_TOKEN ""
+#endif
+
 static const char *TAG = "app_stream";
 
 #define DEFAULT_STATION 0
@@ -165,6 +170,14 @@ static void mark_discontinuity(struct app_stream *s, uint32_t generation)
     }
 }
 
+static esp_err_t set_auth_header(esp_http_client_handle_t client)
+{
+    if (sizeof(STREAM_TOKEN) <= 1) {
+        return ESP_OK; /* No token configured. */
+    }
+    return esp_http_client_set_header(client, "Authorization", "Bearer " STREAM_TOKEN);
+}
+
 /* One HTTP connection: pump bytes into the ring until stopped, dropped or stalled. */
 static fetch_result_t fetch_stream(struct app_stream *s, uint32_t generation, bool *got_data)
 {
@@ -186,6 +199,10 @@ static fetch_result_t fetch_stream(struct app_stream *s, uint32_t generation, bo
     };
     esp_http_client_handle_t client = esp_http_client_init(&config);
     if (!client) {
+        return FETCH_RETRY;
+    }
+    if (set_auth_header(client) != ESP_OK) {
+        esp_http_client_cleanup(client);
         return FETCH_RETRY;
     }
     fetch_result_t result = FETCH_RETRY;
@@ -213,7 +230,8 @@ static fetch_result_t fetch_stream(struct app_stream *s, uint32_t generation, bo
         }
         ESP_LOGW(TAG, "server answered HTTP %d: %s", status, got > 0 ? reason : "(no body)");
         /* 403 (area check) and 429 (stream limit) were seen to clear up on their own:
-         * retry with backoff and let GIVE_UP_MS bound the total wait. */
+         * retry with backoff and let GIVE_UP_MS bound the total wait. A 401 (bad or
+         * missing token) takes the same path and ends in the error state. */
         result = FETCH_RETRY;
         goto done;
     }
