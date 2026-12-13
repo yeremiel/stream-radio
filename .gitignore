@@ -59,3 +59,6 @@ components/app_radio/tools/*.local.py
 # Broadcaster logos are embedded at build time but not committed.
 components/app_radio/ui/logos/
 components/app_radio/ui/fonts/NotoSansCJKjp-Bold.otf
+
+# Private notes, never published.
+/docs/private/
