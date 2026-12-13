@@ -1,0 +1,8 @@
+{
+  "_comment": "Copy to stations.json (git-ignored) and list your streams in carousel order. 'id' is the path segment of <base>/stream/<id>.aac; 'name' is shown under the logo. Put one logo per id at ui/logos/<id>.png (tools/make_placeholder_logos.py makes plain ones), then run tools/gen_scene.py.",
+  "stations": [
+    { "id": "stream1", "name": "Example Stream 1" },
+    { "id": "stream2", "name": "Example Stream 2" },
+    { "id": "stream3", "name": "Example Stream 3" }
+  ]
+}
